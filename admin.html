@@ -51,7 +51,7 @@
   .who{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600}
   .who small{font-family:Inter,sans-serif;font-size:13px;font-weight:300;color:var(--muted);margin-left:10px}
   .amt{font-family:Italiana,serif;font-size:32px;color:var(--gold-soft);text-align:right}
-  .line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--text)}
+  .line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--text);max-width:640px}
   .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
   .acts button{background:transparent;border:1px solid var(--line);color:var(--muted);font:400 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
   .acts button:hover{color:var(--gold);border-color:var(--gold)}
@@ -86,8 +86,8 @@
         <button class="btn ghost" id="export" type="button">Export CSV</button>
       </div>
       <div class="stats">
-        <div><small>Bids</small><strong id="s-n">0</strong></div>
-        <div><small>Highest bid</small><strong id="s-top">€0</strong></div>
+        <div><small>Offers</small><strong id="s-n">0</strong></div>
+        <div><small>Most lavish date</small><strong id="s-top">€0</strong></div>
         <div><small>Shortlist</small><strong id="s-star">0</strong></div>
       </div>
       <div class="winner" id="winner" hidden role="status">
@@ -100,19 +100,19 @@
           <button type="button" data-f="star" aria-pressed="false">Shortlist</button>
         </div>
         <label><span class="hint" style="margin-right:8px">Sort</span>
-          <select id="sort"><option value="new">Newest</option><option value="high">Highest</option></select>
+          <select id="sort"><option value="new">Newest</option><option value="high">Highest estimate</option></select>
         </label>
       </div>
       <ul class="bids" id="bids" aria-live="polite"></ul>
       <footer>
-        <p class="note">Prototype: bids are stored in this browser only. A real backend comes before launch.</p>
+        <p class="note">Prototype: offers are stored in this browser only. A real backend comes before launch.</p>
         <button class="btn ghost" id="reset" type="button">Reset demo</button>
       </footer>
     </section>
   </main>
 </div>
 
-<script src="assets/store.js"></script>
+<script src="assets/store.js?v=2"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)},filter='all';
@@ -129,21 +129,21 @@
     var all=MI.all(),w=MI.winner(),wb=all.filter(function(b){return b.id===w})[0];
     $('s-n').textContent=all.length;$('s-top').textContent=MI.eur(MI.top());
     $('s-star').textContent=all.filter(function(b){return b.star}).length;
-    $('winner').hidden=!wb;if(wb)$('w-name').textContent=wb.name+', '+wb.age+' · '+MI.eur(wb.amount);
+    $('winner').hidden=!wb;if(wb)$('w-name').textContent=wb.name+', '+wb.age+' · '+MI.est(wb.amount);
     var list=all.filter(function(b){return filter==='all'||b.star});
     list.sort($('sort').value==='high'?function(a,b){return b.amount-a.amount}:function(a,b){return b.at-a.at});
     var ul=$('bids');ul.textContent='';
-    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent=filter==='star'?'No favourites yet.':'No bids yet.';ul.appendChild(e);return}
+    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent=filter==='star'?'No favourites yet.':'No offers yet.';ul.appendChild(e);return}
     list.forEach(function(b){
       var li=document.createElement('li');li.className='bid'+(b.id===w?' win':'');
       var who=document.createElement('div');who.className='who';who.textContent=b.name+', '+b.age;
       var meta=document.createElement('small');meta.textContent=(b.ig||'no Instagram')+' · '+MI.ago(b.at);who.appendChild(meta);
-      var amt=document.createElement('div');amt.className='amt';amt.textContent=MI.eur(b.amount);
+      var amt=document.createElement('div');amt.className='amt';amt.textContent=MI.est(b.amount);
       var line=document.createElement('q');line.className='line';line.textContent=b.line;
       var acts=document.createElement('div');acts.className='acts';
       acts.appendChild(btn(b.star?'★ Shortlisted':'☆ Shortlist','',b.star,function(){MI.update(b.id,{star:!b.star})}));
       if(!w)acts.appendChild(btn('Choose','',null,function(){if(confirm('Choose '+b.name+' as the winner? The auction will close.'))MI.setWinner(b.id)}));
-      acts.appendChild(btn('Remove','del',null,function(){if(confirm('Remove the bid from '+b.name+'?'))MI.remove(b.id)}));
+      acts.appendChild(btn('Remove','del',null,function(){if(confirm('Remove the offer from '+b.name+'?'))MI.remove(b.id)}));
       li.append(who,amt,line,acts);ul.appendChild(li);
     });
   }
@@ -151,12 +151,12 @@
     filter=t.dataset.f;document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===t))});render()})});
   $('sort').addEventListener('change',render);
   $('undo').addEventListener('click',function(){MI.setWinner(null)});
-  $('reset').addEventListener('click',function(){if(confirm('Reset to the demo bids? Added bids will be removed.'))MI.reset()});
+  $('reset').addEventListener('click',function(){if(confirm('Reset to the demo offers? Added offers will be removed.'))MI.reset()});
   $('export').addEventListener('click',function(){
     var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
-    var rows=[['Name','Age','Bid (EUR)','Why','Instagram','Shortlist','Date']].concat(MI.all().map(function(b){return [b.name,b.age,b.amount,b.line,b.ig||'',b.star?'yes':'',new Date(b.at).toISOString()]}));
+    var rows=[['Name','Age','Estimate (EUR)','Date offer','Instagram','Shortlist','Received']].concat(MI.all().map(function(b){return [b.name,b.age,b.amount,b.line,b.ig||'',b.star?'yes':'',new Date(b.at).toISOString()]}));
     var url=URL.createObjectURL(new Blob([rows.map(function(r){return r.map(q).join(',')}).join('\n')],{type:'text/csv'}));
-    var a=document.createElement('a');a.href=url;a.download='isabella-bids.csv';a.click();URL.revokeObjectURL(url);
+    var a=document.createElement('a');a.href=url;a.download='isabella-offers.csv';a.click();URL.revokeObjectURL(url);
   });
   window.addEventListener('mi-change',render);
 })();

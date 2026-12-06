@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Lot Nº 001: a lifetime with Isabella. A Valentine's auction with a wink.">
 <meta property="og:title" content="A lifetime with Isabella · Lot Nº 001">
-<meta property="og:description" content="Estimated value: priceless. Bidding closes on Valentine's Day.">
+<meta property="og:description" content="Estimated value: priceless. Offer your best date before Valentine's Day.">
 <meta property="og:image" content="https://ritesh101010.github.io/maison-isabella/assets/isabella-hero.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -105,6 +105,7 @@
   .thanks h3{font-family:Italiana,serif;font-weight:400;font-size:40px;margin-bottom:12px}
   .thanks p{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--muted)}
   .thanks strong{font-family:Italiana,serif;font-style:normal;font-size:34px;color:var(--gold-soft);display:block;margin:20px 0}
+  .count{font-size:12px;color:var(--muted);text-align:right;margin-top:-20px}
   .err{color:#f0a6a0;font-size:14px;margin-top:6px;min-height:1em}
   @media(max-width:860px){.cat .in{grid-template-columns:1fr;gap:40px}dl{grid-template-columns:1fr}dt{padding-bottom:0;border:0}}
   @media(max-width:860px){h2{font-size:36px;line-height:1.15;margin-bottom:40px}.hero,.grid3,.row{grid-template-columns:1fr}.hero{gap:56px;padding:56px 0 80px}nav{display:none}.bidbox{gap:20px;justify-content:space-between}.bidbox strong{font-size:28px;white-space:nowrap}.bidbox small{letter-spacing:.18em}.lot{letter-spacing:.28em}}
@@ -120,7 +121,7 @@
 <div class="wrap">
   <header>
     <div class="logo">MAISON&nbsp;ISABELLA</div>
-    <nav aria-label="Main menu"><a href="#lot-details">The lot</a><a href="#rules">Rules</a><a href="#bids">Bids</a><a href="#terms">Terms</a><a href="#bid">Bid</a></nav>
+    <nav aria-label="Main menu"><a href="#lot-details">The lot</a><a href="#rules">Rules</a><a href="#bids">Offers</a><a href="#terms">Terms</a><a href="#bid">Make an offer</a></nav>
   </header>
 
   <main>
@@ -130,12 +131,12 @@
       <h1>A lifetime<br>with <em>Isabella</em></h1>
       <p class="est">Estimated value: <b>priceless.</b> Lifetime guarantee.</p>
       <div class="bidbox">
-        <div><small>Highest bid</small><strong id="top">€1,250</strong></div>
-        <div><small>Bidders</small><strong id="count">37</strong></div>
+        <div><small>Most lavish date</small><strong id="top">€1,250</strong></div>
+        <div><small>Suitors</small><strong id="count">37</strong></div>
         <div><small>Hammer falls in</small><strong id="cd">&nbsp;</strong></div>
       </div>
       <p class="sold" id="sold" role="status"></p>
-      <a class="btn btn-bid" href="#bid">Place a bid</a>
+      <a class="btn btn-bid" href="#bid">Make an offer</a>
     </div>
     <div class="frame">
       <img class="photo" src="assets/isabella-hero.jpg" width="1050" height="1400" alt="Isabella, smiling, in a black evening dress">
@@ -170,8 +171,8 @@
   <div class="wrap">
     <h2>The rules of the sale</h2>
     <div class="grid3">
-      <div><div class="num">I</div><h3>You bid</h3><p>An amount and your first date idea. Imagination counts.</p></div>
-      <div><div class="num">II</div><h3>She chooses</h3><p>The highest bid does not win by default. Charm does.</p></div>
+      <div><div class="num">I</div><h3>You propose</h3><p>Describe your dream date and estimate what it costs. No money changes hands.</p></div>
+      <div><div class="num">II</div><h3>She chooses</h3><p>The priciest date does not win by default. Imagination does.</p></div>
       <div><div class="num">III</div><h3>Forever</h3><p>It starts with one date. The rest of your life is a detail.</p></div>
     </div>
   </div>
@@ -180,7 +181,7 @@
 
 <section class="bids" id="bids">
   <div class="wrap">
-    <h2>Recent bids</h2>
+    <h2>Recent offers</h2>
     <ol class="bidlist" id="bidlist" aria-live="polite"></ol>
   </div>
 </section>
@@ -190,43 +191,44 @@
   <div class="wrap">
     <h2>Conditions of sale</h2>
     <div class="list">
-      <details><summary>Does the highest bid win?</summary><p>No. Isabella chooses. A good story outweighs a big number.</p></details>
-      <details><summary>Where does the money go?</summary><p>Every cent goes to charity. Her yes is not for sale.</p></details>
+      <details><summary>Does the most expensive date win?</summary><p>No. Isabella chooses. A good idea outweighs a big number.</p></details>
+      <details><summary>Do I pay anything?</summary><p>No. You offer a date, not money. The estimate only shows what you have in mind.</p></details>
       <details><summary>What if I do not win?</summary><p>You will receive a polite message and our apologies to your ego.</p></details>
-      <details><summary>Who sees my bid?</summary><p>The site shows only your first name, age and one line. Only she sees your Instagram.</p></details>
+      <details><summary>Who sees my offer?</summary><p>The site shows your first name, age, estimate and date idea. Only she sees your Instagram.</p></details>
     </div>
   </div>
 </section>
 
 <section class="form" id="bid">
   <div class="wrap">
-    <h2 style="text-align:center">Your bid</h2>
+    <h2 style="text-align:center">Your offer</h2>
     <form id="form" novalidate>
       <div class="row">
         <label>First name<input name="naam" required autocomplete="given-name"></label>
         <label>Age<input name="leeftijd" type="number" min="18" max="99" required inputmode="numeric"></label>
       </div>
       <label>Instagram<input name="ig" placeholder="@" autocomplete="off"></label>
-      <label>Your bid in euros<input name="bod" type="number" min="1" required inputmode="numeric"></label>
-      <label>Why you? In one sentence<textarea name="plan" rows="2" maxlength="140" required></textarea></label>
+      <label>Your date offer<textarea name="plan" rows="4" maxlength="400" required placeholder="Where do you take her, and what will you do?" aria-describedby="plan-count"></textarea></label>
+      <p class="count" id="plan-count">0 / 400</p>
+      <label>Estimated cost of the date in euros<input name="bod" type="number" min="0" step="1" required inputmode="numeric" placeholder="e.g. 250"></label>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn" type="submit">Place bid</button>
+      <button class="btn" type="submit">Send my offer</button>
     </form>
     <div class="thanks" id="thanks" hidden tabindex="-1">
       <p class="eyebrow">Lot Nº 001</p>
-      <h3>Your bid is recorded</h3>
+      <h3>Your offer is recorded</h3>
       <strong id="t-amt"></strong>
-      <p>Isabella reads every bid personally. Keep your phone close and your expectations modest.</p>
+      <p>Isabella reads every offer personally. Keep your phone close and your expectations modest.</p>
     </div>
   </div>
 </section>
 
 <footer class="wrap">
-  <p>All proceeds go to charity. Her yes is not for sale.</p>
-  <p>No exchanges, no returns. Socks with sandals are excluded from bidding.</p>
+  <p>No money changes hands. Her yes is not for sale, your best idea might win it.</p>
+  <p>No exchanges, no returns. Socks with sandals are excluded from the auction.</p>
   <p><a class="salonlink" href="admin.html">Isabella&rsquo;s salon</a></p>
 </footer>
-<script src="assets/store.js"></script>
+<script src="assets/store.js?v=2"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -238,7 +240,7 @@
     var list=MI.all().slice().sort(function(a,b){return b.at-a.at}),ol=$('bidlist');ol.textContent='';
     list.slice(0,6).forEach(function(b){
       var li=document.createElement('li');if(b._new)li.className='new';
-      [['span','who',b.name+', '+b.age],['span','amt',MI.eur(b.amount)],['q','',b.line],['time','',MI.ago(b.at)]].forEach(function(x){var el=document.createElement(x[0]);if(x[1])el.className=x[1];el.textContent=x[2];li.appendChild(el)});
+      [['span','who',b.name+', '+b.age],['span','amt',MI.est(b.amount)],['q','',b.line.length>180?b.line.slice(0,177)+'...':b.line],['time','',MI.ago(b.at)]].forEach(function(x){var el=document.createElement(x[0]);if(x[1])el.className=x[1];el.textContent=x[2];li.appendChild(el)});
       ol.appendChild(li)});
     $('top').textContent=MI.eur(MI.top());$('count').textContent=MI.bidders();
     var w=MI.winner(),wb=w&&MI.all().filter(function(b){return b.id===w})[0],hero=document.querySelector('.hero');
@@ -251,17 +253,18 @@
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setMotion(false);
   mb.addEventListener('click',function(){setMotion(v.paused)});
   var f=$('form'),err=$('err');
+  f.plan.addEventListener('input',function(){$('plan-count').textContent=f.plan.value.length+' / 400'});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var x=Object.fromEntries(new FormData(f));
     if(MI.winner()){err.textContent='This lot is already sold.';return}
     if(!x.naam.trim()){err.textContent='Please enter your first name.';f.naam.focus();return}
-    if(!(+x.leeftijd>=18)){err.textContent='Bidding is for ages 18 and up.';f.leeftijd.focus();return}
-    if(!(+x.bod>=1)){err.textContent='Enter a bid of at least €1.';f.bod.focus();return}
-    if(!x.plan.trim()){err.textContent='Tell her in one sentence why you.';f.plan.focus();return}
+    if(!(+x.leeftijd>=18)){err.textContent='Offers are for ages 18 and up.';f.leeftijd.focus();return}
+    if(x.plan.trim().length<20){err.textContent='Describe your date in a little more detail.';f.plan.focus();return}
+    if(x.bod===''||!(+x.bod>=0)){err.textContent='Estimate what the date costs, in euros.';f.bod.focus();return}
     err.textContent='';
     MI.add({name:x.naam.trim(),age:+x.leeftijd,amount:Math.round(+x.bod),line:x.plan.trim(),ig:(x.ig||'').trim()});
-    $('t-amt').textContent=MI.eur(+x.bod);
+    $('t-amt').textContent=+x.bod?'Estimated at '+MI.eur(+x.bod):'A free date. Bold.';
     f.hidden=true;var t=$('thanks');t.hidden=false;t.focus();
   });
 })();
