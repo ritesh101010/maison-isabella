@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Lot Nº 001: a lifetime with Isabella. A Valentine's auction with a wink.">
+<meta property="og:title" content="A lifetime with Isabella · Lot Nº 001">
+<meta property="og:description" content="Estimated value: priceless. Bidding closes on Valentine's Day.">
+<meta property="og:image" content="https://ritesh101010.github.io/maison-isabella/assets/isabella-hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Maison Isabella · Lot Nº 001</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0b0b0c;--panel:#141416;--gold:#d8b46a;--gold-soft:#e9d3a3;--text:#efe9dd;--muted:#a9a196;--line:rgba(216,180,106,.28)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.6}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .stage{position:relative;overflow:hidden;isolation:isolate}
+  .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,12,.78) 0%,rgba(11,11,12,.35) 50%,rgba(11,11,12,0) 80%),linear-gradient(0deg,var(--ink) 0%,rgba(11,11,12,0) 18%)}
+  .motion{position:absolute;right:24px;bottom:20px;background:rgba(11,11,12,.6);border:1px solid var(--line);color:var(--muted);font:400 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;cursor:pointer}
+  .motion:hover{color:var(--gold);border-color:var(--gold)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+  .logo{font-family:Italiana,serif;font-size:26px;letter-spacing:.32em}
+  nav a{font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;margin-left:32px;color:var(--muted)}
+  nav a:hover{color:var(--gold)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;padding:96px 0 112px}
+  .lot{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:Italiana,serif;font-weight:400;font-size:clamp(52px,7vw,96px);line-height:1;margin:20px 0 28px}
+  h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-soft)}
+  .est{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--muted)}
+  .est b{color:var(--text);font-weight:600;font-style:normal}
+  .bidbox{margin-top:48px;display:flex;gap:48px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bidbox small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .bidbox strong{font-family:Italiana,serif;font-weight:400;font-size:38px;color:var(--gold-soft)}
+  .btn{display:inline-block;margin-top:40px;padding:18px 44px;background:var(--gold);color:#17130b;font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .3s}
+  .btn:hover{background:var(--gold-soft)}
+  .frame{position:relative;aspect-ratio:4/5;border:1px solid var(--gold);padding:18px}
+  .frame::before{content:"";position:absolute;inset:-12px;border:1px solid var(--line)}
+  .photo{height:100%;width:100%;display:block;object-fit:cover;object-position:50% 25%}
+  .salon{margin-top:40px;width:100%;max-width:340px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:170px 170px 0 0;border:1px solid var(--gold);padding:8px;background:var(--ink)}
+  .sold{display:none;margin-top:28px;padding:14px 20px;border:1px solid var(--gold);font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--gold-soft)}
+  .is-sold .sold{display:block}.is-sold .btn-bid{display:none}
+  .salonlink{color:var(--muted);font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+  .salonlink:hover{color:var(--gold)}
+  .photo span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--muted)}
+  .deco{width:64px;height:1px;background:var(--gold);margin:0 auto 16px}
+  .tag{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);background:var(--ink);padding:6px 22px;border:1px solid var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+  section.steps{padding:112px 0;border-top:1px solid var(--line);text-align:center}
+  h2{font-family:Italiana,serif;font-weight:400;font-size:44px;margin-bottom:64px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+  .num{font-family:Italiana,serif;font-size:56px;color:var(--gold);line-height:1}
+  .grid3 h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;margin:16px 0 8px}
+  .grid3 p{color:var(--muted);font-size:15px;max-width:260px;margin:0 auto}
+  section.form{background:var(--panel);padding:112px 0}
+  form{max-width:620px;margin:0 auto;display:grid;gap:28px}
+  label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  input,textarea{display:block;width:100%;margin-top:8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:400 20px 'Cormorant Garamond',serif;padding:10px 0}
+  input:focus,textarea:focus{outline:none;border-bottom-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  form .btn{justify-self:center;margin-top:16px}
+  footer{padding:56px 0;text-align:center;font-size:13px;color:var(--muted)}
+  footer p+p{margin-top:6px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:17px}
+  /* catalogus */
+  section.cat{padding:112px 0;border-top:1px solid var(--line)}
+  .cat .in{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+  .cat h2{margin-bottom:24px}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .cat .intro{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--muted);max-width:420px}
+  dl{display:grid;grid-template-columns:auto 1fr}
+  dt,dd{padding:18px 0;border-bottom:1px solid var(--line)}
+  dt{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);padding-right:40px}
+  dd{font-family:'Cormorant Garamond',serif;font-size:22px}
+  /* biedingen */
+  section.bids{padding:0 0 112px}
+  .bids h2{text-align:center}
+  .bidlist{list-style:none;max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+  .bidlist li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .bidlist .who{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+  .bidlist .amt{font-family:Italiana,serif;font-size:28px;color:var(--gold-soft);text-align:right}
+  .bidlist q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--muted)}
+  .bidlist time{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .bidlist li.new{animation:glow 2.4s ease-out}
+  @keyframes glow{from{background:rgba(216,180,106,.18)}to{background:transparent}}
+  /* voorwaarden */
+  section.terms{padding:112px 0;border-top:1px solid var(--line)}
+  .terms h2{text-align:center}
+  .terms .list{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:24px 0;font-family:'Cormorant Garamond',serif;font-size:24px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:Italiana,serif;font-size:30px;color:var(--gold);transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);padding:0 0 24px;max-width:600px}
+  /* bedankt */
+  .thanks{max-width:620px;margin:0 auto;text-align:center;border:1px solid var(--gold);padding:56px 40px;position:relative}
+  .thanks::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+  .thanks .eyebrow{margin-bottom:12px}
+  .thanks h3{font-family:Italiana,serif;font-weight:400;font-size:40px;margin-bottom:12px}
+  .thanks p{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--muted)}
+  .thanks strong{font-family:Italiana,serif;font-style:normal;font-size:34px;color:var(--gold-soft);display:block;margin:20px 0}
+  .err{color:#f0a6a0;font-size:14px;margin-top:6px;min-height:1em}
+  @media(max-width:860px){.cat .in{grid-template-columns:1fr;gap:40px}dl{grid-template-columns:1fr}dt{padding-bottom:0;border:0}}
+  @media(max-width:860px){h2{font-size:36px;line-height:1.15;margin-bottom:40px}.hero,.grid3,.row{grid-template-columns:1fr}.hero{gap:56px;padding:56px 0 80px}nav{display:none}.bidbox{gap:20px;justify-content:space-between}.bidbox strong{font-size:28px;white-space:nowrap}.bidbox small{letter-spacing:.18em}.lot{letter-spacing:.28em}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+<video class="bgv" id="bgv" autoplay muted loop playsinline preload="auto" poster="assets/hero-goudstof.jpg" aria-hidden="true">
+  <source src="assets/hero-goudstof.webm" type="video/webm">
+  <source src="assets/hero-goudstof.mp4" type="video/mp4">
+</video>
+<div class="wrap">
+  <header>
+    <div class="logo">MAISON&nbsp;ISABELLA</div>
+    <nav aria-label="Main menu"><a href="#lot-details">The lot</a><a href="#rules">Rules</a><a href="#bids">Bids</a><a href="#terms">Terms</a><a href="#bid">Bid</a></nav>
+  </header>
+
+  <main>
+  <section class="hero" id="lot">
+    <div>
+      <p class="lot">Lot Nº 001 · Valentine&rsquo;s Auction</p>
+      <h1>A lifetime<br>with <em>Isabella</em></h1>
+      <p class="est">Estimated value: <b>priceless.</b> Lifetime guarantee.</p>
+      <div class="bidbox">
+        <div><small>Highest bid</small><strong id="top">€1,250</strong></div>
+        <div><small>Bidders</small><strong id="count">37</strong></div>
+        <div><small>Hammer falls in</small><strong id="cd">&nbsp;</strong></div>
+      </div>
+      <p class="sold" id="sold" role="status"></p>
+      <a class="btn btn-bid" href="#bid">Place a bid</a>
+    </div>
+    <div class="frame">
+      <img class="photo" src="assets/isabella-hero.jpg" width="1050" height="1400" alt="Isabella, smiling, in a black evening dress">
+      <div class="tag">Certified authentic</div>
+    </div>
+  </section>
+  </main>
+</div>
+<button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
+</div>
+
+
+<section class="cat" id="lot-details">
+  <div class="wrap in">
+    <div>
+      <p class="eyebrow">Catalogue note</p>
+      <h2>About the lot</h2>
+      <p class="intro">One of a kind. Offered once, never again.</p>
+      <img class="salon" src="assets/isabella-salon.jpg?v=2" width="896" height="1200" alt="Isabella with a glass of champagne in the candlelit salon" loading="lazy">
+    </div>
+    <dl>
+      <dt>Provenance</dt><dd>Amsterdam, travels worldwide</dd>
+      <dt>Condition</dt><dd>Excellent. Slightly headstrong.</dd>
+      <dt>Features</dt><dd>Laughs at her own jokes, dances to every song</dd>
+      <dt>Included</dt><dd>Strong opinions on pizza</dd>
+      <dt>Not included</dt><dd>Patience for ghosting</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="steps" id="rules">
+  <div class="wrap">
+    <h2>The rules of the sale</h2>
+    <div class="grid3">
+      <div><div class="num">I</div><h3>You bid</h3><p>An amount and your first date idea. Imagination counts.</p></div>
+      <div><div class="num">II</div><h3>She chooses</h3><p>The highest bid does not win by default. Charm does.</p></div>
+      <div><div class="num">III</div><h3>Forever</h3><p>It starts with one date. The rest of your life is a detail.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="bids" id="bids">
+  <div class="wrap">
+    <h2>Recent bids</h2>
+    <ol class="bidlist" id="bidlist" aria-live="polite"></ol>
+  </div>
+</section>
+
+
+<section class="terms" id="terms">
+  <div class="wrap">
+    <h2>Conditions of sale</h2>
+    <div class="list">
+      <details><summary>Does the highest bid win?</summary><p>No. Isabella chooses. A good story outweighs a big number.</p></details>
+      <details><summary>Where does the money go?</summary><p>Every cent goes to charity. Her yes is not for sale.</p></details>
+      <details><summary>What if I do not win?</summary><p>You will receive a polite message and our apologies to your ego.</p></details>
+      <details><summary>Who sees my bid?</summary><p>The site shows only your first name, age and one line. Only she sees your Instagram.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="form" id="bid">
+  <div class="wrap">
+    <h2 style="text-align:center">Your bid</h2>
+    <form id="form" novalidate>
+      <div class="row">
+        <label>First name<input name="naam" required autocomplete="given-name"></label>
+        <label>Age<input name="leeftijd" type="number" min="18" max="99" required inputmode="numeric"></label>
+      </div>
+      <label>Instagram<input name="ig" placeholder="@" autocomplete="off"></label>
+      <label>Your bid in euros<input name="bod" type="number" min="1" required inputmode="numeric"></label>
+      <label>Why you? In one sentence<textarea name="plan" rows="2" maxlength="140" required></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Place bid</button>
+    </form>
+    <div class="thanks" id="thanks" hidden tabindex="-1">
+      <p class="eyebrow">Lot Nº 001</p>
+      <h3>Your bid is recorded</h3>
+      <strong id="t-amt"></strong>
+      <p>Isabella reads every bid personally. Keep your phone close and your expectations modest.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>All proceeds go to charity. Her yes is not for sale.</p>
+  <p>No exchanges, no returns. Socks with sandals are excluded from bidding.</p>
+  <p><a class="salonlink" href="admin.html">Isabella&rsquo;s salon</a></p>
+</footer>
+<script src="assets/store.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var end=new Date('2027-02-14T00:00:00+01:00'),cd=$('cd');
+  function tick(){if(MI.winner())return;var ms=end-new Date();if(ms<=0){cd.textContent='Closed';return}
+    var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    cd.textContent=d>0?d+'d '+h+'h':h+'h '+m+'m'}
+  function render(){
+    var list=MI.all().slice().sort(function(a,b){return b.at-a.at}),ol=$('bidlist');ol.textContent='';
+    list.slice(0,6).forEach(function(b){
+      var li=document.createElement('li');if(b._new)li.className='new';
+      [['span','who',b.name+', '+b.age],['span','amt',MI.eur(b.amount)],['q','',b.line],['time','',MI.ago(b.at)]].forEach(function(x){var el=document.createElement(x[0]);if(x[1])el.className=x[1];el.textContent=x[2];li.appendChild(el)});
+      ol.appendChild(li)});
+    $('top').textContent=MI.eur(MI.top());$('count').textContent=MI.bidders();
+    var w=MI.winner(),wb=w&&MI.all().filter(function(b){return b.id===w})[0],hero=document.querySelector('.hero');
+    if(wb){hero.classList.add('is-sold');cd.textContent='Sold';$('sold').textContent='The hammer has fallen. Sold to '+wb.name+'.'}
+    else{hero.classList.remove('is-sold');$('sold').textContent='';tick()}
+  }
+  render();setInterval(tick,30000);window.addEventListener('mi-change',render);
+  var v=$('bgv'),mb=$('motion');
+  function setMotion(on){if(on){v.play().catch(function(){})}else{v.pause()}mb.textContent=on?'Pause motion':'Play motion';mb.setAttribute('aria-pressed',String(!on))}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setMotion(false);
+  mb.addEventListener('click',function(){setMotion(v.paused)});
+  var f=$('form'),err=$('err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var x=Object.fromEntries(new FormData(f));
+    if(MI.winner()){err.textContent='This lot is already sold.';return}
+    if(!x.naam.trim()){err.textContent='Please enter your first name.';f.naam.focus();return}
+    if(!(+x.leeftijd>=18)){err.textContent='Bidding is for ages 18 and up.';f.leeftijd.focus();return}
+    if(!(+x.bod>=1)){err.textContent='Enter a bid of at least €1.';f.bod.focus();return}
+    if(!x.plan.trim()){err.textContent='Tell her in one sentence why you.';f.plan.focus();return}
+    err.textContent='';
+    MI.add({name:x.naam.trim(),age:+x.leeftijd,amount:Math.round(+x.bod),line:x.plan.trim(),ig:(x.ig||'').trim()});
+    $('t-amt').textContent=MI.eur(+x.bod);
+    f.hidden=true;var t=$('thanks');t.hidden=false;t.focus();
+  });
+})();
+</script>
+</body>
+</html>

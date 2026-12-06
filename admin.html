@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Isabella's salon · Maison Isabella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0b0b0c;--panel:#141416;--gold:#d8b46a;--gold-soft:#e9d3a3;--text:#efe9dd;--muted:#a9a196;--line:rgba(216,180,106,.28)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.5}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+  .logo{font-family:Italiana,serif;font-size:24px;letter-spacing:.32em;text-decoration:none;color:inherit}
+  .back{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--gold)}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:Italiana,serif;font-weight:400;font-size:clamp(40px,5vw,60px);margin:12px 0 0}
+  .btn{display:inline-block;padding:14px 28px;background:var(--gold);color:#17130b;font:500 11px Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;border:0;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--gold-soft)}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .ghost:hover{background:transparent;color:var(--gold);border-color:var(--gold)}
+  /* gate */
+  .gate{min-height:80vh;display:grid;place-items:center;text-align:center}
+  .gate form{display:grid;gap:20px;justify-items:center}
+  .gate input{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:400 32px Italiana,serif;letter-spacing:.5em;text-align:center;width:220px;padding:8px 0}
+  .gate input:focus{outline:none;border-bottom-color:var(--gold)}
+  .hint{font-size:13px;color:var(--muted)}
+  .err{color:#f0a6a0;font-size:14px;min-height:1em}
+  /* salon */
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:56px 0 40px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats div{padding:24px 0}
+  .stats small{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .stats strong{font-family:Italiana,serif;font-weight:400;font-size:40px;color:var(--gold-soft)}
+  .winner{margin-top:40px;border:1px solid var(--gold);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .winner p{font-family:'Cormorant Garamond',serif;font-size:26px}
+  .winner em{color:var(--gold-soft)}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 8px;flex-wrap:wrap}
+  .tabs{display:flex;gap:8px}
+  .tabs button,.bar select{background:transparent;border:1px solid var(--line);color:var(--muted);font:400 11px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
+  .tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .bar select option{background:var(--ink)}
+  ul.bids{list-style:none}
+  .bid{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:28px 0;border-bottom:1px solid var(--line)}
+  .bid.win{background:linear-gradient(90deg,rgba(216,180,106,.10),transparent)}
+  .who{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600}
+  .who small{font-family:Inter,sans-serif;font-size:13px;font-weight:300;color:var(--muted);margin-left:10px}
+  .amt{font-family:Italiana,serif;font-size:32px;color:var(--gold-soft);text-align:right}
+  .line{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--text)}
+  .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+  .acts button{background:transparent;border:1px solid var(--line);color:var(--muted);font:400 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+  .acts button:hover{color:var(--gold);border-color:var(--gold)}
+  .acts button[aria-pressed="true"]{color:#17130b;background:var(--gold);border-color:var(--gold)}
+  .acts .del:hover{color:#f0a6a0;border-color:#f0a6a0}
+  .empty{padding:56px 0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--muted)}
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:48px 0 64px;font-size:13px;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);max-width:520px}
+  @media(max-width:700px){.logo{font-size:18px;letter-spacing:.22em}.back{font-size:10px;letter-spacing:.16em;white-space:nowrap}.long{display:none}.stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.bid{grid-template-columns:1fr}.amt{text-align:left}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="logo" href="index.html">MAISON&nbsp;ISABELLA</a><a class="back" href="index.html"><span class="long">View the </span>auction</a></header>
+
+  <main>
+    <section class="gate" id="gate">
+      <form id="gateform">
+        <p class="eyebrow">Private</p>
+        <h1>Isabella&rsquo;s salon</h1>
+        <label for="pin" class="hint">Enter your code</label>
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+        <p class="err" id="gerr" role="alert"></p>
+        <button class="btn" type="submit">Enter</button>
+        <p class="hint">Prototype code: 1402</p>
+      </form>
+    </section>
+
+    <section id="salon" hidden>
+      <div class="top">
+        <div><p class="eyebrow">Lot Nº 001 · Valentine&rsquo;s Auction</p><h1>Your bidders</h1></div>
+        <button class="btn ghost" id="export" type="button">Export CSV</button>
+      </div>
+      <div class="stats">
+        <div><small>Bids</small><strong id="s-n">0</strong></div>
+        <div><small>Highest bid</small><strong id="s-top">€0</strong></div>
+        <div><small>Shortlist</small><strong id="s-star">0</strong></div>
+      </div>
+      <div class="winner" id="winner" hidden role="status">
+        <p>Sold to <em id="w-name"></em></p>
+        <button class="btn ghost" id="undo" type="button">Reopen auction</button>
+      </div>
+      <div class="bar">
+        <div class="tabs" role="group" aria-label="Filter">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="star" aria-pressed="false">Shortlist</button>
+        </div>
+        <label><span class="hint" style="margin-right:8px">Sort</span>
+          <select id="sort"><option value="new">Newest</option><option value="high">Highest</option></select>
+        </label>
+      </div>
+      <ul class="bids" id="bids" aria-live="polite"></ul>
+      <footer>
+        <p class="note">Prototype: bids are stored in this browser only. A real backend comes before launch.</p>
+        <button class="btn ghost" id="reset" type="button">Reset demo</button>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<script src="assets/store.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},filter='all';
+  function open(){ $('gate').hidden=true; $('salon').hidden=false; sessionStorage.setItem('mi_in','1'); render(); }
+  if(sessionStorage.getItem('mi_in')) open();
+  $('gateform').addEventListener('submit',function(e){e.preventDefault();
+    if($('pin').value==='1402'){open()}else{$('gerr').textContent='That is not the code.';$('pin').value='';$('pin').focus()}});
+
+  function btn(label,cls,pressed,fn){var b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;
+    if(pressed!==null)b.setAttribute('aria-pressed',String(pressed));b.addEventListener('click',fn);return b}
+
+  function render(){
+    if($('salon').hidden)return;
+    var all=MI.all(),w=MI.winner(),wb=all.filter(function(b){return b.id===w})[0];
+    $('s-n').textContent=all.length;$('s-top').textContent=MI.eur(MI.top());
+    $('s-star').textContent=all.filter(function(b){return b.star}).length;
+    $('winner').hidden=!wb;if(wb)$('w-name').textContent=wb.name+', '+wb.age+' · '+MI.eur(wb.amount);
+    var list=all.filter(function(b){return filter==='all'||b.star});
+    list.sort($('sort').value==='high'?function(a,b){return b.amount-a.amount}:function(a,b){return b.at-a.at});
+    var ul=$('bids');ul.textContent='';
+    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent=filter==='star'?'No favourites yet.':'No bids yet.';ul.appendChild(e);return}
+    list.forEach(function(b){
+      var li=document.createElement('li');li.className='bid'+(b.id===w?' win':'');
+      var who=document.createElement('div');who.className='who';who.textContent=b.name+', '+b.age;
+      var meta=document.createElement('small');meta.textContent=(b.ig||'no Instagram')+' · '+MI.ago(b.at);who.appendChild(meta);
+      var amt=document.createElement('div');amt.className='amt';amt.textContent=MI.eur(b.amount);
+      var line=document.createElement('q');line.className='line';line.textContent=b.line;
+      var acts=document.createElement('div');acts.className='acts';
+      acts.appendChild(btn(b.star?'★ Shortlisted':'☆ Shortlist','',b.star,function(){MI.update(b.id,{star:!b.star})}));
+      if(!w)acts.appendChild(btn('Choose','',null,function(){if(confirm('Choose '+b.name+' as the winner? The auction will close.'))MI.setWinner(b.id)}));
+      acts.appendChild(btn('Remove','del',null,function(){if(confirm('Remove the bid from '+b.name+'?'))MI.remove(b.id)}));
+      li.append(who,amt,line,acts);ul.appendChild(li);
+    });
+  }
+  document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){
+    filter=t.dataset.f;document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===t))});render()})});
+  $('sort').addEventListener('change',render);
+  $('undo').addEventListener('click',function(){MI.setWinner(null)});
+  $('reset').addEventListener('click',function(){if(confirm('Reset to the demo bids? Added bids will be removed.'))MI.reset()});
+  $('export').addEventListener('click',function(){
+    var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+    var rows=[['Name','Age','Bid (EUR)','Why','Instagram','Shortlist','Date']].concat(MI.all().map(function(b){return [b.name,b.age,b.amount,b.line,b.ig||'',b.star?'yes':'',new Date(b.at).toISOString()]}));
+    var url=URL.createObjectURL(new Blob([rows.map(function(r){return r.map(q).join(',')}).join('\n')],{type:'text/csv'}));
+    var a=document.createElement('a');a.href=url;a.download='isabella-bids.csv';a.click();URL.revokeObjectURL(url);
+  });
+  window.addEventListener('mi-change',render);
+})();
+</script>
+</body>
+</html>
